@@ -3,63 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bite and Bloom | مینگورہ، سوات</title>
+  <title>Bite and Bloom | بائٹ اینڈ بلوم</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #111315; color: #f4f6f8; line-height: 1.6; }
-    header { background: linear-gradient(135deg, #1b5e20, #2e7d32); padding: 28px 18px; text-align: center; }
-    header h1 { font-size: 1.9rem; margin-bottom: 6px; }
-    header p { font-size: 0.95rem; opacity: 0.95; }
-    .container { max-width: 820px; margin: 0 auto; padding: 20px 15px 40px; }
-    .card { background: #1c1f24; border: 1px solid #2c313a; border-radius: 12px; padding: 18px; margin-bottom: 18px; }
-    .card h2 { color: #66bb6a; font-size: 1.25rem; margin-bottom: 12px; border-bottom: 1px solid #2c313a; padding-bottom: 6px; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #2c313a; gap: 10px; }
-    .item:last-child { border-bottom: none; }
-    .price { background: #263238; color: #81c784; padding: 3px 10px; border-radius: 8px; font-weight: bold; white-space: nowrap; }
-    .btn { display: inline-block; background: #25d366; color: #0b141a; font-weight: bold; text-decoration: none; padding: 12px 20px; border-radius: 10px; margin-top: 12px; text-align: center; }
-    .btn-wrap { text-align: center; }
-    footer { text-align: center; color: #9aa0a6; font-size: 0.85rem; padding: 15px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      line-height: 1.7;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-bottom: 3px solid #66bb6a;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      font-size: 1rem;
+      opacity: 0.95;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 880px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .card h2 {
+      color: #66bb6a;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #30363d;
+    }
+    .pizza-box {
+      background: #1c2128;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .pizza-box:last-child {
+      margin-bottom: 0;
+    }
+    .pizza-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: #21262d;
+      border-bottom: 1px solid #30363d;
+    }
+    .pizza-img {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #388e3c;
+      flex-shrink: 0;
+    }
+    .pizza-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .pizza-sub {
+      font-size: 0.88rem;
+      color: #8b949e;
+    }
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      padding: 12px;
+    }
+    .size-tag {
+      background: #161b22;
+      border: 1px solid #388e3c;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .size-tag span:first-child {
+      color: #c9d1d9;
+    }
+    .size-tag span:last-child {
+      color: #81c784;
+      font-weight: bold;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #30363d;
+      gap: 12px;
+    }
+    .item:last-child {
+      border-bottom: none;
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .item-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #30363d;
+      flex-shrink: 0;
+    }
+    .item-name {
+      font-size: 1.05rem;
+      color: #f0f6fc;
+      font-weight: 500;
+    }
+    .price {
+      background: #21262d;
+      color: #81c784;
+      border: 1px solid #388e3c;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .welfare-text {
+      color: #c9d1d9;
+      font-size: 1rem;
+    }
+    .order-box {
+      text-align: center;
+      background: linear-gradient(135deg, #161b22, #1b2e1e);
+      border: 1px solid #388e3c;
+    }
+    .order-box p {
+      margin-bottom: 16px;
+      color: #c9d1d9;
+    }
+    .btn-whatsapp {
+      display: inline-block;
+      background-color: #25d366;
+      color: #0b141a;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 13px 28px;
+      border-radius: 30px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-whatsapp:hover {
+      background-color: #20bd5a;
+      transform: scale(1.02);
+    }
+    footer {
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      padding: 0 16px;
+    }
   </style>
 </head>
 <body>
+
   <header>
     <h1>Bite and Bloom</h1>
     <p>قمبر سٹی سینٹر، مینگورہ، سوات — فاسٹ فوڈ، ہربل و پرسنل کیئر اور ویلفیئر سپورٹ</p>
   </header>
 
   <div class="container">
+
+    <!-- پیزا مینو -->
     <div class="card">
-      <h2>فاسٹ فوڈ مینو</h2>
-      <div class="item"><span>پیزا</span><span class="price">آرڈر پر دستیاب</span></div>
-      <div class="item"><span>زنگر برگر</span><span class="price">آرڈر پر دستیاب</span></div>
-      <div class="item"><span>بیف برگر</span><span class="price">آرڈر پر دستیاب</span></div>
-      <div class="item"><span>شوارما</span><span class="price">آرڈر پر دستیاب</span></div>
-      <div class="item"><span>زنگر پراٹھا</span><span class="price">آرڈر پر دستیاب</span></div>
-      <div class="item"><span>منٹ مارگریٹا</span><span class="price">آرڈر پر دستیاب</span></div>
+      <h2>پیزا مینو (سائز کے مطابق قیمتیں)</h2>
+
+      <div class="pizza-box">
+        <div class="pizza-header">
+          <img class="pizza-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt="ملائی بوٹی پیزا" />
+          <div>
+            <div class="pizza-title">ملائی بوٹی پیزا</div>
+            <div class="pizza-sub">کریمی ملائی چکن بوٹی اور چیز کے ساتھ</div>
+          </div>
+        </div>
+        <div class="sizes-grid">
+          <div class="size-tag"><span>سمال (Small)</span><span>700 روپے</span></div>
+          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,350 روپے</span></div>
+          <div class="size-tag"><span>لارج (Large)</span><span>1,850 روپے</span></div>
+          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,450 روپے</span></div>
+        </div>
+      </div>
+
+      <div class="pizza-box">
+        <div class="pizza-header">
+          <img class="pizza-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="چکن تکا پیزا" />
+          <div>
+            <div class="pizza-title">چکن تکا پیزا</div>
+            <div class="pizza-sub">روایتی مصالحہ دار چکن تکا فلیور</div>
+          </div>
+        </div>
+        <div class="sizes-grid">
+          <div class="size-tag"><span>سمال (Small)</span><span>650 روپے</span></div>
+          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,150 روپے</span></div>
+          <div class="size-tag"><span>لارج (Large)</span><span>1,650 روپے</span></div>
+          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,200 روپے</span></div>
+        </div>
+      </div>
+
+      <div class="pizza-box">
+        <div class="pizza-header">
+          <img class="pizza-img" src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=400&q=80" alt="چکن فجیتا پیزا" />
+          <div>
+            <div class="pizza-title">چکن فجیتا پیزا</div>
+            <div class="pizza-sub">فجیتا چکن، شملہ مرچ اور پیاز کے ساتھ</div>
+          </div>
+        </div>
+        <div class="sizes-grid">
+          <div class="size-tag"><span>سمال (Small)</span><span>680 روپے</span></div>
+          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,200 روپے</span></div>
+          <div class="size-tag"><span>لارج (Large)</span><span>1,700 روپے</span></div>
+          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,250 روپے</span></div>
+        </div>
+      </div>
+
+      <div class="pizza-box">
+        <div class="pizza-header">
+          <img class="pizza-img" src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=400&q=80" alt="سپریم اسپیشل پیزا" />
+          <div>
+            <div class="pizza-title">سپریم / اسپیشل پیزا</div>
+            <div class="pizza-sub">بھرپور ٹاپنگز اور ایکسٹرا چیز کے ساتھ</div>
+          </div>
+        </div>
+        <div class="sizes-grid">
+          <div class="size-tag"><span>سمال (Small)</span><span>750 روپے</span></div>
+          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,300 روپے</span></div>
+          <div class="size-tag"><span>لارج (Large)</span><span>1,850 روپے</span></div>
+          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,400 روپے</span></div>
+        </div>
+      </div>
+
+      <div class="pizza-box">
+        <div class="pizza-header">
+          <img class="pizza-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80" alt="ویجیٹیبل چیز پیزا" />
+          <div>
+            <div class="pizza-title">ویجیٹیبل / چیز پیزا</div>
+            <div class="pizza-sub">تازہ سبزیاں، زیتون اور موزریلا چیز</div>
+          </div>
+        </div>
+        <div class="sizes-grid">
+          <div class="size-tag"><span>سمال (Small)</span><span>600 روپے</span></div>
+          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,050 روپے</span></div>
+          <div class="size-tag"><span>لارج (Large)</span><span>1,500 روپے</span></div>
+          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,000 روپے</span></div>
+        </div>
+      </div>
     </div>
 
+    <!-- فاسٹ فوڈ اور مشروبات -->
     <div class="card">
-      <h2>ہربل اینڈ پرسنل کیئر</h2>
-      <div class="item"><span>ہوم میڈ ہربل صابن</span><span class="price">500 روپے</span></div>
-      <div class="item"><span>لیکویڈ ڈش واش شیمپو (500 ملی لیٹر)</span><span class="price">200 روپے</span></div>
-      <div class="item"><span>لیکویڈ ڈش واش شیمپو (1000 ملی لیٹر)</span><span class="price">380 روپے</span></div>
-      <div class="item"><span>اسکن اسکرب (100 گرام)</span><span class="price">150 روپے</span></div>
+      <h2>فاسٹ فوڈ اور مشروبات</h2>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80" alt="زنگر برگر" />
+          <span class="item-name">زنگر برگر</span>
+        </div>
+        <span class="price">450 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80" alt="بیف برگر" />
+          <span class="item-name">بیف برگر</span>
+        </div>
+        <span class="price">520 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=300&q=80" alt="شوارما" />
+          <span class="item-name">شوارما</span>
+        </div>
+        <span class="price">320 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80" alt="زنگر پراٹھا" />
+          <span class="item-name">زنگر پراٹھا</span>
+        </div>
+        <span class="price">380 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80" alt="منٹ مارگریٹا" />
+          <span class="item-name">منٹ مارگریٹا</span>
+        </div>
+        <span class="price">250 روپے</span>
+      </div>
     </div>
 
+    <!-- ہربل اینڈ پرسنل کیئر -->
+    <div class="card">
+      <h2>ہربل اینڈ پرسنل کیئر (عزیر خان بزنس گروپ)</h2>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=300&q=80" alt="ہوم میڈ ہربل صابن" />
+          <span class="item-name">ہوم میڈ ہربل صابن</span>
+        </div>
+        <span class="price">500 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=300&q=80" alt="لیکویڈ ڈش واش شیمپو 500 ملی لیٹر" />
+          <span class="item-name">لیکویڈ ڈش واش شیمپو (500 ملی لیٹر)</span>
+        </div>
+        <span class="price">200 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80" alt="لیکویڈ ڈش واش شیمپو 1000 ملی لیٹر" />
+          <span class="item-name">لیکویڈ ڈش واش شیمپو (1000 ملی لیٹر)</span>
+        </div>
+        <span class="price">380 روپے</span>
+      </div>
+      <div class="item">
+        <div class="item-left">
+          <img class="item-img" src="https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=300&q=80" alt="اسکن اسکرب 100 گرام" />
+          <span class="item-name">اسکن اسکرب (100 گرام)</span>
+        </div>
+        <span class="price">150 روپے</span>
+      </div>
+    </div>
+
+    <!-- پشتون ویلفیئر فاؤنڈیشن -->
     <div class="card">
       <h2>پشتون ویلفیئر فاؤنڈیشن — ایک روپیہ مہم</h2>
-      <p>ہماری فلاحی کاوش کا حصہ بنیں اور ایک روپیہ مہم کے ذریعے مستحق افراد کی مدد میں اپنا کردار ادا کریں۔</p>
+      <p class="welfare-text">
+        پشتون ویلفیئر فاؤنڈیشن کی <strong>ایک روپیہ مہم</strong> کے تحت آپ کا ہر چھوٹا سا تعاون مستحق خاندانوں کی فلاح و بہبود اور سماجی خدمت میں استعمال ہوتا ہے۔
+      </p>
     </div>
 
-    <div class="card btn-wrap">
-      <h2>واٹس ایپ آرڈر و رابطہ</h2>
-      <p>آرڈر، ڈیلیوری یا تفصیلات کے لیے واٹس ایپ پر رابطہ کریں۔</p>
-      <a class="btn" href="https://wa.me/923422271779" target="_blank">واٹس ایپ پر آرڈر کریں</a>
+    <!-- واٹس ایپ آرڈر -->
+    <div class="card order-box">
+      <h2>آرڈر بک کریں</h2>
+      <p>فاسٹ فوڈ، ہربل پروڈکٹس یا ویلفیئر مہم کے لیے براہِ راست واٹس ایپ پر رابطہ کریں:</p>
+      <a class="btn-whatsapp" href="https://wa.me/923422271779?text=%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85!%20%D9%85%DB%8C%DA%BA%20Bite%20and%20Bloom%20%D8%B3%DB%92%20%D8%A2%D8%B1%DA%88%D8%B1%20%DA%A9%D8%B1%D9%86%D8%A7%20%DA%86%D8%A7%DB%81%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA%DB%94" target="_blank">
+        واٹس ایپ پر آرڈر کریں (0342-2271779)
+      </a>
     </div>
+
   </div>
 
   <footer>
-    Bite and Bloom • قمبر سٹی سینٹر، مینگورہ، سوات
+    <p>© 2026 Bite and Bloom | قمبر سٹی سینٹر، مینگورہ، سوات</p>
   </footer>
+
 </body>
 </html>
