@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bite and Bloom | بائٹ اینڈ بلوم</title>
+  <title>Bite and Bloom | بائٹ اینڈ بلوم - مینگورہ، سوات</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,177 +15,316 @@
       background-color: #0d1117;
       color: #e6edf3;
       line-height: 1.7;
-      padding-bottom: 40px;
+      padding-bottom: 115px;
     }
     header {
       background: linear-gradient(135deg, #1b5e20, #2e7d32);
       color: #ffffff;
       text-align: center;
-      padding: 36px 20px;
-      border-bottom: 3px solid #66bb6a;
+      padding: 28px 16px;
+      border-bottom: 3px solid #4caf50;
     }
     header h1 {
       font-size: 2rem;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
+      margin-bottom: 6px;
     }
     header p {
-      font-size: 1rem;
+      font-size: 0.95rem;
       opacity: 0.95;
-      max-width: 650px;
-      margin: 0 auto;
     }
     .container {
-      max-width: 880px;
-      margin: 24px auto;
-      padding: 0 16px;
+      max-width: 820px;
+      margin: 20px auto;
+      padding: 0 14px;
     }
     .card {
-      background: #161b22;
+      background-color: #161b22;
       border: 1px solid #30363d;
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      padding: 18px;
+      margin-bottom: 20px;
     }
     .card h2 {
       color: #66bb6a;
-      font-size: 1.35rem;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
       border-bottom: 1px solid #30363d;
+      padding-bottom: 8px;
     }
     .pizza-box {
-      background: #1c2128;
       border: 1px solid #30363d;
       border-radius: 12px;
-      overflow: hidden;
+      padding: 14px;
       margin-bottom: 16px;
+      background-color: #1c2128;
     }
-    .pizza-box:last-child {
-      margin-bottom: 0;
-    }
-    .pizza-header {
+    .item-header {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      padding: 12px;
-      background: #21262d;
-      border-bottom: 1px solid #30363d;
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    .pizza-img {
-      width: 78px;
-      height: 78px;
+    .item-header img {
+      width: 82px;
+      height: 82px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid #388e3c;
+      border: 1px solid #30363d;
       flex-shrink: 0;
     }
-    .pizza-title {
+    .item-title {
       font-size: 1.15rem;
       font-weight: bold;
       color: #ffffff;
     }
-    .pizza-sub {
+    .item-desc {
       font-size: 0.88rem;
-      color: #8b949e;
+      color: #9ba3af;
     }
-    .sizes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    .size-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0d1117;
+      border: 1px solid #2e7d32;
+      border-radius: 9px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
       gap: 8px;
-      padding: 12px;
     }
-    .size-tag {
-      background: #161b22;
-      border: 1px solid #388e3c;
-      border-radius: 8px;
-      padding: 8px 10px;
+    .size-row:last-child {
+      margin-bottom: 0;
+    }
+    .single-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
-    }
-    .size-tag span:first-child {
-      color: #c9d1d9;
-    }
-    .size-tag span:last-child {
-      color: #81c784;
-      font-weight: bold;
-    }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px dashed #30363d;
-      gap: 12px;
-    }
-    .item:last-child {
-      border-bottom: none;
-    }
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .item-img {
-      width: 62px;
-      height: 62px;
-      border-radius: 10px;
-      object-fit: cover;
+      background-color: #1c2128;
       border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .single-item img {
+      width: 68px;
+      height: 68px;
+      border-radius: 9px;
+      object-fit: cover;
       flex-shrink: 0;
     }
-    .item-name {
-      font-size: 1.05rem;
-      color: #f0f6fc;
-      font-weight: 500;
+    .item-info {
+      flex: 1;
     }
-    .price {
-      background: #21262d;
+    .price-tag {
       color: #81c784;
-      border: 1px solid #388e3c;
-      padding: 6px 13px;
-      border-radius: 20px;
       font-weight: bold;
       font-size: 0.95rem;
       white-space: nowrap;
     }
-    .welfare-text {
-      color: #c9d1d9;
-      font-size: 1rem;
-    }
-    .order-box {
-      text-align: center;
-      background: linear-gradient(135deg, #161b22, #1b2e1e);
-      border: 1px solid #388e3c;
-    }
-    .order-box p {
-      margin-bottom: 16px;
-      color: #c9d1d9;
-    }
-    .btn-whatsapp {
-      display: inline-block;
-      background-color: #25d366;
-      color: #0b141a;
-      text-decoration: none;
+    .add-btn {
+      background-color: #2e7d32;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
       font-weight: bold;
-      font-size: 1.1rem;
-      padding: 13px 28px;
-      border-radius: 30px;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .btn-whatsapp:hover {
-      background-color: #20bd5a;
-      transform: scale(1.02);
+    .add-btn:active {
+      background-color: #1b5e20;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #21262d;
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .qty-btn {
+      background-color: #2e7d32;
+      color: #fff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    /* کارٹ بار اور ماڈل */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #1b5e20;
+      border-top: 2px solid #66bb6a;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .cart-summary {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .view-cart-btn {
+      background-color: #ffffff;
+      color: #1b5e20;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .modal-content {
+      background-color: #161b22;
+      border-top: 2px solid #4caf50;
+      border-radius: 18px 18px 0 0;
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 8px;
+    }
+    .close-btn {
+      background: #30363d;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #30363d;
+      gap: 8px;
+    }
+    .delivery-box {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .delivery-box label {
+      display: block;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    .input-field {
+      width: 100%;
+      background-color: #161b22;
+      color: #ffffff;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .loc-btn {
+      background-color: #1f6feb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .loc-status {
+      font-size: 0.84rem;
+      color: #81c784;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+    .bill-summary {
+      background-color: #1c2128;
+      border: 1px solid #2e7d32;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    .bill-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #81c784;
+      border-top: 1px solid #30363d;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+    .whatsapp-btn {
+      display: block;
+      width: 100%;
+      background-color: #25d366;
+      color: #000000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.05rem;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 14px;
+      cursor: pointer;
+    }
+    .clear-btn {
+      display: block;
+      width: 100%;
+      background-color: #21262d;
+      color: #ff7b72;
+      border: 1px solid #30363d;
+      padding: 9px;
+      border-radius: 9px;
+      margin-top: 8px;
+      cursor: pointer;
     }
     footer {
       text-align: center;
       color: #8b949e;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       margin-top: 20px;
-      padding: 0 16px;
     }
   </style>
 </head>
@@ -198,87 +337,131 @@
 
   <div class="container">
 
-    <!-- پیزا مینو -->
+    <!-- پیزا سیکشن -->
     <div class="card">
-      <h2>پیزا مینو (سائز کے مطابق قیمتیں)</h2>
+      <h2>پیزا مینو (سائز منتخب کر کے کارٹ میں شامل کریں)</h2>
 
+      <!-- ملائی بوٹی پیزا -->
       <div class="pizza-box">
-        <div class="pizza-header">
-          <img class="pizza-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt="ملائی بوٹی پیزا" />
+        <div class="item-header">
           <div>
-            <div class="pizza-title">ملائی بوٹی پیزا</div>
-            <div class="pizza-sub">کریمی ملائی چکن بوٹی اور چیز کے ساتھ</div>
+            <div class="item-title">ملائی بوٹی پیزا</div>
+            <div class="item-desc">کریمی ملائی چکن بوٹی اور چیز کے ساتھ</div>
           </div>
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300" alt="ملائی بوٹی پیزا">
         </div>
-        <div class="sizes-grid">
-          <div class="size-tag"><span>سمال (Small)</span><span>700 روپے</span></div>
-          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,350 روپے</span></div>
-          <div class="size-tag"><span>لارج (Large)</span><span>1,850 روپے</span></div>
-          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,450 روپے</span></div>
+        <div class="size-row">
+          <span>سمال (Small)</span>
+          <span class="price-tag">700 روپے</span>
+          <button class="add-btn" onclick="addToCart('ملائی بوٹی پیزا (Small)', 700)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>میڈیم (Medium)</span>
+          <span class="price-tag">1,350 روپے</span>
+          <button class="add-btn" onclick="addToCart('ملائی بوٹی پیزا (Medium)', 1350)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>لارج (Large)</span>
+          <span class="price-tag">1,850 روپے</span>
+          <button class="add-btn" onclick="addToCart('ملائی بوٹی پیزا (Large)', 1850)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>ایکسٹرا لارج (XL)</span>
+          <span class="price-tag">2,450 روپے</span>
+          <button class="add-btn" onclick="addToCart('ملائی بوٹی پیزا (XL)', 2450)">+ کارٹ</button>
         </div>
       </div>
 
+      <!-- چکن تکہ پیزا -->
       <div class="pizza-box">
-        <div class="pizza-header">
-          <img class="pizza-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80" alt="چکن تکا پیزا" />
+        <div class="item-header">
           <div>
-            <div class="pizza-title">چکن تکا پیزا</div>
-            <div class="pizza-sub">روایتی مصالحہ دار چکن تکا فلیور</div>
+            <div class="item-title">چکن تکہ پیزا</div>
+            <div class="item-desc">روایتی مصالحہ دار چکن تکہ فلیور</div>
           </div>
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300" alt="چکن تکہ پیزا">
         </div>
-        <div class="sizes-grid">
-          <div class="size-tag"><span>سمال (Small)</span><span>650 روپے</span></div>
-          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,150 روپے</span></div>
-          <div class="size-tag"><span>لارج (Large)</span><span>1,650 روپے</span></div>
-          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,200 روپے</span></div>
+        <div class="size-row">
+          <span>سمال (Small)</span>
+          <span class="price-tag">650 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن تکہ پیزا (Small)', 650)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>میڈیم (Medium)</span>
+          <span class="price-tag">1,250 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن تکہ پیزا (Medium)', 1250)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>لارج (Large)</span>
+          <span class="price-tag">1,750 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن تکہ پیزا (Large)', 1750)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>ایکسٹرا لارج (XL)</span>
+          <span class="price-tag">2,300 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن تکہ پیزا (XL)', 2300)">+ کارٹ</button>
         </div>
       </div>
 
+      <!-- چکن فجیتا پیزا -->
       <div class="pizza-box">
-        <div class="pizza-header">
-          <img class="pizza-img" src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=400&q=80" alt="چکن فجیتا پیزا" />
+        <div class="item-header">
           <div>
-            <div class="pizza-title">چکن فجیتا پیزا</div>
-            <div class="pizza-sub">فجیتا چکن، شملہ مرچ اور پیاز کے ساتھ</div>
+            <div class="item-title">چکن فجیتا پیزا</div>
+            <div class="item-desc">فجیتا چکن، شملہ مرچ اور پیاز کے ساتھ</div>
           </div>
+          <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=300" alt="چکن فجیتا پیزا">
         </div>
-        <div class="sizes-grid">
-          <div class="size-tag"><span>سمال (Small)</span><span>680 روپے</span></div>
-          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,200 روپے</span></div>
-          <div class="size-tag"><span>لارج (Large)</span><span>1,700 روپے</span></div>
-          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,250 روپے</span></div>
+        <div class="size-row">
+          <span>سمال (Small)</span>
+          <span class="price-tag">650 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن فجیتا پیزا (Small)', 650)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>میڈیم (Medium)</span>
+          <span class="price-tag">1,250 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن فجیتا پیزا (Medium)', 1250)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>لارج (Large)</span>
+          <span class="price-tag">1,750 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن فجیتا پیزا (Large)', 1750)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>ایکسٹرا لارج (XL)</span>
+          <span class="price-tag">2,300 روپے</span>
+          <button class="add-btn" onclick="addToCart('چکن فجیتا پیزا (XL)', 2300)">+ کارٹ</button>
         </div>
       </div>
 
+      <!-- بیف سپریم پیزا -->
       <div class="pizza-box">
-        <div class="pizza-header">
-          <img class="pizza-img" src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=400&q=80" alt="سپریم اسپیشل پیزا" />
+        <div class="item-header">
           <div>
-            <div class="pizza-title">سپریم / اسپیشل پیزا</div>
-            <div class="pizza-sub">بھرپور ٹاپنگز اور ایکسٹرا چیز کے ساتھ</div>
+            <div class="item-title">بیف سپریم پیزا</div>
+            <div class="item-desc">مصالحہ دار بیف، زیتون اور اضافی چیز</div>
           </div>
+          <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=300" alt="بیف سپریم پیزا">
         </div>
-        <div class="sizes-grid">
-          <div class="size-tag"><span>سمال (Small)</span><span>750 روپے</span></div>
-          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,300 روپے</span></div>
-          <div class="size-tag"><span>لارج (Large)</span><span>1,850 روپے</span></div>
-          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,400 روپے</span></div>
+        <div class="size-row">
+          <span>سمال (Small)</span>
+          <span class="price-tag">750 روپے</span>
+          <button class="add-btn" onclick="addToCart('بیف سپریم پیزا (Small)', 750)">+ کارٹ</button>
         </div>
-      </div>
-
-      <div class="pizza-box">
-        <div class="pizza-header">
-          <img class="pizza-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80" alt="ویجیٹیبل چیز پیزا" />
-          <div>
-            <div class="pizza-title">ویجیٹیبل / چیز پیزا</div>
-            <div class="pizza-sub">تازہ سبزیاں، زیتون اور موزریلا چیز</div>
-          </div>
+        <div class="size-row">
+          <span>میڈیم (Medium)</span>
+          <span class="price-tag">1,400 روپے</span>
+          <button class="add-btn" onclick="addToCart('بیف سپریم پیزا (Medium)', 1400)">+ کارٹ</button>
         </div>
-        <div class="sizes-grid">
-          <div class="size-tag"><span>سمال (Small)</span><span>600 روپے</span></div>
-          <div class="size-tag"><span>میڈیم (Medium)</span><span>1,050 روپے</span></div>
-          <div class="size-tag"><span>لارج (Large)</span><span>1,500 روپے</span></div>
-          <div class="size-tag"><span>ایکسٹرا لارج</span><span>2,000 روپے</span></div>
+        <div class="size-row">
+          <span>لارج (Large)</span>
+          <span class="price-tag">1,950 روپے</span>
+          <button class="add-btn" onclick="addToCart('بیف سپریم پیزا (Large)', 1950)">+ کارٹ</button>
+        </div>
+        <div class="size-row">
+          <span>ایکسٹرا لارج (XL)</span>
+          <span class="price-tag">2,550 روپے</span>
+          <button class="add-btn" onclick="addToCart('بیف سپریم پیزا (XL)', 2550)">+ کارٹ</button>
         </div>
       </div>
     </div>
@@ -286,98 +469,329 @@
     <!-- فاسٹ فوڈ اور مشروبات -->
     <div class="card">
       <h2>فاسٹ فوڈ اور مشروبات</h2>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80" alt="زنگر برگر" />
-          <span class="item-name">زنگر برگر</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300" alt="زنگر برگر">
+        <div class="item-info">
+          <div class="item-title">زنگر برگر</div>
+          <div class="price-tag">350 روپے</div>
         </div>
-        <span class="price">450 روپے</span>
+        <button class="add-btn" onclick="addToCart('زنگر برگر', 350)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80" alt="بیف برگر" />
-          <span class="item-name">بیف برگر</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=300" alt="بیف برگر">
+        <div class="item-info">
+          <div class="item-title">بیف برگر</div>
+          <div class="price-tag">400 روپے</div>
         </div>
-        <span class="price">520 روپے</span>
+        <button class="add-btn" onclick="addToCart('بیف برگر', 400)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=300&q=80" alt="شوارما" />
-          <span class="item-name">شوارما</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1633321702518-7feccafb94d5?w=300" alt="چکن شوارما">
+        <div class="item-info">
+          <div class="item-title">چکن شوارما</div>
+          <div class="price-tag">250 روپے</div>
         </div>
-        <span class="price">320 روپے</span>
+        <button class="add-btn" onclick="addToCart('چکن شوارما', 250)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80" alt="زنگر پراٹھا" />
-          <span class="item-name">زنگر پراٹھا</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=300" alt="زنگر پراٹھا رول">
+        <div class="item-info">
+          <div class="item-title">زنگر پراٹھا رول</div>
+          <div class="price-tag">320 روپے</div>
         </div>
-        <span class="price">380 روپے</span>
+        <button class="add-btn" onclick="addToCart('زنگر پراٹھا رول', 320)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80" alt="منٹ مارگریٹا" />
-          <span class="item-name">منٹ مارگریٹا</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=300" alt="منٹ مارگریٹا">
+        <div class="item-info">
+          <div class="item-title">منٹ مارگریٹا</div>
+          <div class="price-tag">180 روپے</div>
         </div>
-        <span class="price">250 روپے</span>
+        <button class="add-btn" onclick="addToCart('منٹ مارگریٹا', 180)">+ کارٹ</button>
       </div>
     </div>
 
     <!-- ہربل اینڈ پرسنل کیئر -->
     <div class="card">
       <h2>ہربل اینڈ پرسنل کیئر (عزیر خان بزنس گروپ)</h2>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=300&q=80" alt="ہوم میڈ ہربل صابن" />
-          <span class="item-name">ہوم میڈ ہربل صابن</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=300" alt="ہوم میڈ ہربل صابن">
+        <div class="item-info">
+          <div class="item-title">ہوم میڈ ہربل صابن</div>
+          <div class="price-tag">500 روپے</div>
         </div>
-        <span class="price">500 روپے</span>
+        <button class="add-btn" onclick="addToCart('ہوم میڈ ہربل صابن', 500)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=300&q=80" alt="لیکویڈ ڈش واش شیمپو 500 ملی لیٹر" />
-          <span class="item-name">لیکویڈ ڈش واش شیمپو (500 ملی لیٹر)</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=300" alt="لیکوئڈ ڈش واش 500ml">
+        <div class="item-info">
+          <div class="item-title">لیکوئڈ ڈش واش شیمپو (500ml)</div>
+          <div class="price-tag">200 روپے</div>
         </div>
-        <span class="price">200 روپے</span>
+        <button class="add-btn" onclick="addToCart('لیکوئڈ ڈش واش (500ml)', 200)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80" alt="لیکویڈ ڈش واش شیمپو 1000 ملی لیٹر" />
-          <span class="item-name">لیکویڈ ڈش واش شیمپو (1000 ملی لیٹر)</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=300" alt="لیکوئڈ ڈش واش 1000ml">
+        <div class="item-info">
+          <div class="item-title">لیکوئڈ ڈش واش شیمپو (1000ml)</div>
+          <div class="price-tag">380 روپے</div>
         </div>
-        <span class="price">380 روپے</span>
+        <button class="add-btn" onclick="addToCart('لیکوئڈ ڈش واش (1000ml)', 380)">+ کارٹ</button>
       </div>
-      <div class="item">
-        <div class="item-left">
-          <img class="item-img" src="https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=300&q=80" alt="اسکن اسکرب 100 گرام" />
-          <span class="item-name">اسکن اسکرب (100 گرام)</span>
+
+      <div class="single-item">
+        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=300" alt="اسکن اسکرب">
+        <div class="item-info">
+          <div class="item-title">اسکن اسکرب (100 گرام)</div>
+          <div class="price-tag">150 روپے</div>
         </div>
-        <span class="price">150 روپے</span>
+        <button class="add-btn" onclick="addToCart('اسکن اسکرب (100g)', 150)">+ کارٹ</button>
       </div>
     </div>
 
     <!-- پشتون ویلفیئر فاؤنڈیشن -->
     <div class="card">
       <h2>پشتون ویلفیئر فاؤنڈیشن — ایک روپیہ مہم</h2>
-      <p class="welfare-text">
-        پشتون ویلفیئر فاؤنڈیشن کی <strong>ایک روپیہ مہم</strong> کے تحت آپ کا ہر چھوٹا سا تعاون مستحق خاندانوں کی فلاح و بہبود اور سماجی خدمت میں استعمال ہوتا ہے۔
+      <p style="font-size: 0.92rem; color: #c9d1d9;">
+        روزانہ صرف ایک روپیہ عطیہ کر کے مستحق خاندانوں، تعلیم اور فلاحی کاموں میں ہمارا ساتھ دیں۔ ہر آرڈر کے ساتھ آپ اس نیک مہم کا حصہ بن سکتے ہیں۔
       </p>
     </div>
 
-    <!-- واٹس ایپ آرڈر -->
-    <div class="card order-box">
-      <h2>آرڈر بک کریں</h2>
-      <p>فاسٹ فوڈ، ہربل پروڈکٹس یا ویلفیئر مہم کے لیے براہِ راست واٹس ایپ پر رابطہ کریں:</p>
-      <a class="btn-whatsapp" href="https://wa.me/923422271779?text=%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85!%20%D9%85%DB%8C%DA%BA%20Bite%20and%20Bloom%20%D8%B3%DB%92%20%D8%A2%D8%B1%DA%88%D8%B1%20%DA%A9%D8%B1%D9%86%D8%A7%20%DA%86%D8%A7%DB%81%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA%DB%94" target="_blank">
-        واٹس ایپ پر آرڈر کریں (0342-2271779)
-      </a>
-    </div>
-
+    <footer>
+      Bite and Bloom — قمبر سٹی سینٹر، مینگورہ، سوات | ڈیلیوری: 50 روپے فی کلومیٹر | واٹس ایپ: 0342-2271779
+    </footer>
   </div>
 
-  <footer>
-    <p>© 2026 Bite and Bloom | قمبر سٹی سینٹر، مینگورہ، سوات</p>
-  </footer>
+  <!-- نیچے فکسڈ کارٹ بار -->
+  <div class="cart-bar">
+    <div class="cart-summary" id="cart-summary">
+      کارٹ: 0 اشیاء | کل بل: 0 روپے
+    </div>
+    <button class="view-cart-btn" onclick="openCart()">کارٹ / ڈیلیوری</button>
+  </div>
+
+  <!-- کارٹ تفصیل، ڈیلیوری چارجز، گوگل لوکیشن اور واٹس ایپ آرڈر ونڈو -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="color:#66bb6a;">آپ کا کارٹ اور ڈیلیوری</h3>
+        <button class="close-btn" onclick="closeCart()">بند کریں ✕</button>
+      </div>
+
+      <div id="cart-items-list"></div>
+
+      <!-- ڈیلیوری فاصلہ اور گوگل لوکیشن -->
+      <div class="delivery-box">
+        <label for="distance-km">فاصلہ (کلومیٹر میں — 50 روپے فی کلومیٹر):</label>
+        <input
+          type="number"
+          id="distance-km"
+          class="input-field"
+          min="0"
+          step="0.5"
+          placeholder="مثال کے طور پر: 3 کلومیٹر"
+          oninput="updateCartUI()"
+        />
+
+        <label>گوگل میپس / لائیو لوکیشن:</label>
+        <button type="button" class="loc-btn" onclick="getLiveLocation()">
+          📍 میری لائیو گوگل لوکیشن حاصل کریں
+        </button>
+        <div class="loc-status" id="loc-status">لوکیشن ابھی شامل نہیں کی گئی</div>
+
+        <label for="manual-address">پتہ یا گوگل لوکیشن لنک (اختیاری / دستی):</label>
+        <input
+          type="text"
+          id="manual-address"
+          class="input-field"
+          placeholder="مثال: قمبر، مینگورہ یا گوگل میپس لنک"
+          oninput="updateCartUI()"
+        />
+      </div>
+
+      <!-- مکمل بل کی کیلکولیشن -->
+      <div class="bill-summary">
+        <div class="bill-line">
+          <span>اشیاء کی قیمت:</span>
+          <span id="items-subtotal">0 روپے</span>
+        </div>
+        <div class="bill-line">
+          <span>ڈیلیوری چارجز (<span id="km-display">0</span> کلومیٹر × 50):</span>
+          <span id="delivery-charges">0 روپے</span>
+        </div>
+        <div class="bill-total">
+          <span>کل قابلِ ادائیگی بل:</span>
+          <span id="grand-total">0 روپے</span>
+        </div>
+      </div>
+
+      <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">واٹس ایپ پر آرڈر اور لوکیشن بھیجیں</button>
+      <button class="clear-btn" onclick="clearCart()">کارٹ خالی کریں</button>
+    </div>
+  </div>
+
+  <script>
+    const RATE_PER_KM = 50;
+    let cart = {};
+    let gpsLink = '';
+
+    function addToCart(name, price) {
+      if (cart[name]) {
+        cart[name].qty += 1;
+      } else {
+        cart[name] = { price: price, qty: 1 };
+      }
+      updateCartUI();
+    }
+
+    function changeQty(name, delta) {
+      if (!cart[name]) return;
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) {
+        delete cart[name];
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = {};
+      document.getElementById('distance-km').value = '';
+      gpsLink = '';
+      document.getElementById('loc-status').innerText = 'لوکیشن ابھی شامل نہیں کی گئی';
+      updateCartUI();
+    }
+
+    function getLiveLocation() {
+      const statusEl = document.getElementById('loc-status');
+      if (!navigator.geolocation) {
+        statusEl.innerText = 'آپ کے براؤزر میں GPS لوکیشن کی سہولت دستیاب نہیں ہے۔ نیچے پتہ لکھ دیں۔';
+        return;
+      }
+      statusEl.innerText = 'لوکیشن معلوم کی جا رہی ہے، براہ کرم انتظار کریں...';
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude.toFixed(6);
+          const lng = position.coords.longitude.toFixed(6);
+          gpsLink = `https://maps.google.com/?q=${lat},${lng}`;
+          statusEl.innerText = `لوکیشن مل گئی: ${gpsLink}`;
+        },
+        () => {
+          statusEl.innerText = 'لوکیشن کی اجازت نہیں ملی یا سگنل کمزور ہے۔ آپ نیچے پتہ یا گوگل لنک لکھ سکتے ہیں۔';
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function getDistanceKm() {
+      const inputEl = document.getElementById('distance-km');
+      if (!inputEl) return 0;
+      const val = parseFloat(inputEl.value);
+      return isNaN(val) || val < 0 ? 0 : val;
+    }
+
+    function updateCartUI() {
+      let totalItems = 0;
+      let itemsSubtotal = 0;
+      const listEl = document.getElementById('cart-items-list');
+      listEl.innerHTML = '';
+
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        listEl.innerHTML = '<p style="color:#8b949e; text-align:center; padding:14px 0;">آپ کا کارٹ ابھی خالی ہے</p>';
+      } else {
+        keys.forEach(name => {
+          const item = cart[name];
+          const subTotal = item.price * item.qty;
+          totalItems += item.qty;
+          itemsSubtotal += subTotal;
+
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `
+            <div style="flex:1;">
+              <div style="font-weight:bold;">${name}</div>
+              <div style="font-size:0.85rem; color:#81c784;">${item.price} × ${item.qty} = ${subTotal} روپے</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="changeQty('${name}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${name}', 1)">+</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
+      const km = getDistanceKm();
+      const deliveryCharges = Math.round(km * RATE_PER_KM);
+      const grandTotal = itemsSubtotal + deliveryCharges;
+
+      document.getElementById('cart-summary').innerText = `کارٹ: ${totalItems} اشیاء | کل بل: ${grandTotal} روپے`;
+      document.getElementById('items-subtotal').innerText = `${itemsSubtotal} روپے`;
+      document.getElementById('km-display').innerText = km;
+      document.getElementById('delivery-charges').innerText = `${deliveryCharges} روپے`;
+      document.getElementById('grand-total').innerText = `${grandTotal} روپے`;
+    }
+
+    function openCart() {
+      updateCartUI();
+      document.getElementById('cart-modal').style.display = 'flex';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-modal').style.display = 'none';
+    }
+
+    function sendWhatsAppOrder() {
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        alert('براہ کرم پہلے کارٹ میں کوئی چیز شامل کریں!');
+        return;
+      }
+
+      let message = 'السلام علیکم! Bite and Bloom سے میرا آرڈر:\n\n';
+      let itemsSubtotal = 0;
+
+      keys.forEach((name, index) => {
+        const item = cart[name];
+        const sub = item.price * item.qty;
+        itemsSubtotal += sub;
+        message += `${index + 1}. ${name} × ${item.qty} = ${sub} روپے\n`;
+      });
+
+      const km = getDistanceKm();
+      const deliveryCharges = Math.round(km * RATE_PER_KM);
+      const grandTotal = itemsSubtotal + deliveryCharges;
+      const manualAddress = document.getElementById('manual-address').value.trim();
+
+      message += `\nاشیاء کی رقم: ${itemsSubtotal} روپے`;
+      message += `\nڈیلیوری فاصلہ: ${km} کلومیٹر`;
+      message += `\nڈیلیوری چارجز (${km} × 50): ${deliveryCharges} روپے`;
+      message += `\nکل بل: ${grandTotal} روپے\n`;
+
+      if (gpsLink) {
+        message += `\nگوگل لائیو لوکیشن: ${gpsLink}`;
+      }
+      if (manualAddress) {
+        message += `\nپتہ / لوکیشن: ${manualAddress}`;
+      }
+
+      const phone = '923422271779';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    updateCartUI();
+  </script>
 
 </body>
 </html>
